@@ -1,5 +1,15 @@
 terraform {
   required_version = ">=1.10.0" #specfies which terraform CLI version are acceptable 
+  backend "s3" {
+    bucket       = "aws-iernr-neirn-bef-1234"
+    key          = "dev/terraform.tfstate"
+    region       = "ap-south-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+ 
+ 
+ 
   required_providers {
     aws = {
       source  = "hashicorp/aws" #from which source 

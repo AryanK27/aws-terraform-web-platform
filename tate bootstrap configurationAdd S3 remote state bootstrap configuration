@@ -1,0 +1,47 @@
+[33mcommit a92348e8f681d755fe6d2d6dcd414e3922c6bd66[m[33m ([m[1;36mHEAD[m[33m -> [m[1;32mmain[m[33m, [m[1;31morigin/main[m[33m)[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Tue Nov 17 17:34:01 2026 +0530
+
+    Add S3 remote state bootstrap configuration
+
+[33mcommit 8c61f3ffee77be3feeb2e7c8491f513486d9dbbe[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Fri Nov 13 17:51:41 2026 +0530
+
+    S3 bucket and EC2 IAM role integration
+
+[33mcommit d593b43162c6cb1d6fc63cd28a2e52f89915d5a1[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Thu Nov 5 16:02:34 2026 +0530
+
+    deploy EC2 instance and host Brandify website using Nginx
+
+[33mcommit c7e31c09b23221f8aba2c483a1c18ce0eae3dd12[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Tue Nov 3 16:18:28 2026 +0530
+
+    Deploy AWS VPC Networking with Terraform
+
+[33mcommit 648ce64c0064338dcdd7e6c667657347da8c1ced[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Mon Nov 2 15:51:01 2026 +0530
+
+    Complete  VPC module and subnets
+
+[33mcommit 69f8c05c5c4dc88902b2250fb9a53223bd166bce[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Fri Oct 30 17:41:08 2026 +0530
+
+    Add reusable Terraform configuration for dev environment
+
+[33mcommit 242f26d89ad961c72bccee0318e41fbd09169bd2[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Fri Oct 30 16:43:48 2026 +0530
+
+    Add Terraform  AWS provider Configuration
+
+[33mcommit 5c7be146d51fe5a47772394c69def330eda5c145[m
+Author: Aryan Kumar <aryankumar16012002@gmail.com>
+Date:   Fri Oct 30 13:00:29 2026 +0530
+
+    Initial Project Structure
