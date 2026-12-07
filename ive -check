@@ -1,0 +1,45 @@
+[1mdiff --git a/environments/dev/main.tf b/environments/dev/main.tf[m
+[1mindex 295d92b..6e1baf3 100644[m
+[1m--- a/environments/dev/main.tf[m
+[1m+++ b/environments/dev/main.tf[m
+[36m@@ -24,7 +24,7 @@[m [mmodule "compute" {[m
+   user_data = templatefile("../../modules/compute/user_data.sh", {[m
+     index_html = file("../../app/index.html")[m
+   })[m
+[31m-instance_profile_name = module.iam.instance_profile_name[m
+[32m+[m[32m  instance_profile_name = module.iam.instance_profile_name[m
+ [m
+ }[m
+ [m
+[36m@@ -36,9 +36,9 @@[m [mmodule "iam" {[m
+   source = "../../modules/iam"[m
+ [m
+   aws_role_name = "${var.project_name}-${var.environment}-ec2-role"[m
+[31m-  bucket_arn = module.s3.bucket_arn[m
+[32m+[m[32m  bucket_arn    = module.s3.bucket_arn[m
+[32m+[m
+ [m
+[31m-  [m
+ }[m
+ [m
+ [m
+[36m@@ -48,5 +48,17 @@[m [mmodule "s3" {[m
+   source = "../../modules/s3"[m
+ [m
+   bucket_name = "${replace(var.project_name, "_", "-")}-${var.environment}-app-bucket-2533543"[m
+[31m-  [m
+[32m+[m
+[32m+[m[32m}[m
+[32m+[m
+[32m+[m
+[32m+[m[32m#This is the log group cloudwatch used to monitoring resources"[m
+[32m+[m
+[32m+[m[32mmodule "cloudwatch" {[m
+[32m+[m[32m  source = "../../modules/monitoring"[m
+[32m+[m
+[32m+[m[32m  log_group_name    = "/aws/ec2/web-platform"[m
+[32m+[m[32m  retention_in_days = 7[m
+[32m+[m[32m  instance_id       = module.compute.instance_id[m
+[32m+[m[32m  tags              = local.common_tags[m
+ }[m
+\ No newline at end of file[m

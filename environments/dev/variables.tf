@@ -44,6 +44,6 @@ variable "allowed_http_cidr" {
 
 
 variable "aws_role_name" {
-    default = "rolenewforec2"
-  
+  default = "rolenewforec2"
+
 }

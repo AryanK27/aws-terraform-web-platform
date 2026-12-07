@@ -1,6 +1,6 @@
 variable "aws_role_name" {
-    type = string
-  
+  type = string
+
 }
 
 variable "aws_tags_for_role" {
@@ -14,12 +14,12 @@ variable "aws_tags_for_role" {
 
 
 variable "s3_object_prefix" {
-    type = string
-    default = "test/"
-  
+  type    = string
+  default = "test/"
+
 }
 
 variable "bucket_arn" {
-    type = string
-  
+  type = string
+
 }

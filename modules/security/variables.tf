@@ -1,24 +1,24 @@
 variable "vpc_id" {
-    type = string
-  
+  type = string
+
 }
 
 variable "project_name" {
-    type = string
-  
+  type = string
+
 }
 
 variable "environment" {
-    type = string
-  
+  type = string
+
 }
 
 variable "allowed_ssh_cidr" {
-    type = string
-  
+  type = string
+
 }
 
 variable "allowed_http_cidr" {
-    type = string
-  
+  type = string
+
 }

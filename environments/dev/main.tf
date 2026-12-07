@@ -24,7 +24,7 @@ module "compute" {
   user_data = templatefile("../../modules/compute/user_data.sh", {
     index_html = file("../../app/index.html")
   })
-instance_profile_name = module.iam.instance_profile_name
+  instance_profile_name = module.iam.instance_profile_name
 
 }
 
@@ -36,9 +36,9 @@ module "iam" {
   source = "../../modules/iam"
 
   aws_role_name = "${var.project_name}-${var.environment}-ec2-role"
-  bucket_arn = module.s3.bucket_arn
+  bucket_arn    = module.s3.bucket_arn
 
-  
+
 }
 
 
@@ -48,5 +48,17 @@ module "s3" {
   source = "../../modules/s3"
 
   bucket_name = "${replace(var.project_name, "_", "-")}-${var.environment}-app-bucket-2533543"
-  
+
+}
+
+
+#This is the log group cloudwatch used to monitoring resources"
+
+module "cloudwatch" {
+  source = "../../modules/monitoring"
+
+  log_group_name    = "/aws/ec2/web-platform"
+  retention_in_days = 7
+  instance_id       = module.compute.instance_id
+  tags              = local.common_tags
 }

@@ -1,0 +1,43 @@
+
+# Workflow name
+name: Terraform CI
+
+# Run workflow on push and pull requests to main
+on:
+  push:
+    branches:
+      - main
+
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  terraform-validation:
+    name: Terraform Format and Validation
+    runs-on: ubuntu-latest
+
+    defaults:
+      run:
+         working-directory: environments/dev
+
+    steps:
+      # Step 1: Download repository code
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      # Step 2: Install Terraform
+      - name: Setup Terraform
+        uses: hashicorp/setup-terraform@v3
+
+      # Step 3: Check Terraform formatting
+      - name: Terraform Format Check
+        run: terraform fmt -check -recursive
+
+      # Step 4: Initialize Terraform without S3 backend
+      - name: Terraform Initialization
+        run: terraform init -backend=false -input=false
+
+      # Step 5: Validate Terraform configuration
+      - name: Terraform Validation
+        run: terraform validate
