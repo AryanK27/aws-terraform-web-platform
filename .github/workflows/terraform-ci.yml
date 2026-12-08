@@ -29,7 +29,7 @@ jobs:
 
       # Step 2: Install Terraform
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v4.0.1
+        uses: hashicorp/setup-terraform@v4.0.1   #we do changes in this file to fix the issue showing due to the Nodejs version
 
       # Step 3: Check Terraform formatting
       - name: Terraform Format Check
@@ -38,7 +38,6 @@ jobs:
       # Step 4: Initialize Terraform without S3 backend
       - name: Terraform Initialization
         run: terraform init -backend=false -input=false
-
       # Step 5: Validate Terraform configuration
       - name: Terraform Validation
         run: terraform validate
